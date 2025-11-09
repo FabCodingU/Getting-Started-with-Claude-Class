@@ -1,0 +1,15 @@
+{
+  "name": "claude-cli",
+  "version": "1.0.0",
+  "description": "A simple CLI tool",
+  "main": "index.js",
+  "bin": {
+    "claude": "./bin/claude.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["cli"],
+  "author": "",
+  "license": "MIT"
+}
