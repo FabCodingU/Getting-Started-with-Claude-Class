@@ -47,6 +47,7 @@ export const calculateExpenseSummary = (expenses: Expense[]): ExpenseSummary => 
     Entertainment: 0,
     Shopping: 0,
     Bills: 0,
+    Housing: 0,
     Other: 0,
   };
 
@@ -56,6 +57,7 @@ export const calculateExpenseSummary = (expenses: Expense[]): ExpenseSummary => 
     Entertainment: 0,
     Shopping: 0,
     Bills: 0,
+    Housing: 0,
     Other: 0,
   };
 
@@ -115,6 +117,7 @@ export const categoryColors: Record<ExpenseCategory, string> = {
   Entertainment: '#8b5cf6',
   Shopping: '#ec4899',
   Bills: '#3b82f6',
+  Housing: '#ec4848ff',
   Other: '#6b7280',
 };
 
@@ -124,5 +127,6 @@ export const categoryIcons: Record<ExpenseCategory, string> = {
   Entertainment: '🎬',
   Shopping: '🛍️',
   Bills: '📄',
+  Housing: '🏠',
   Other: '📦',
 };

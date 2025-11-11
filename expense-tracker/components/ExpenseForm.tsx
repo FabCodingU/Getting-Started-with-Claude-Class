@@ -19,6 +19,7 @@ const categories: { value: ExpenseCategory; label: string }[] = [
   { value: 'Entertainment', label: '🎬 Entertainment' },
   { value: 'Shopping', label: '🛍️ Shopping' },
   { value: 'Bills', label: '📄 Bills' },
+  { value: 'Housing', label: '🏠 Housing' },
   { value: 'Other', label: '📦 Other' },
 ];
 

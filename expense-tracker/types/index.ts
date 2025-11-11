@@ -1,5 +1,4 @@
-export type ExpenseCategory = 'Food' | 'Transportation' | 'Entertainment' | 'Shopping' | 'Bills' | 'Other';
-
+export type ExpenseCategory = 'Food' | 'Transportation' | 'Entertainment' | 'Shopping' | 'Bills' | 'Housing' | 'Other';
 export interface Expense {
   id: string;
   date: string; // ISO string format
