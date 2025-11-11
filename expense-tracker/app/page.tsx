@@ -10,12 +10,14 @@ import ExpenseChart from '@/components/ExpenseChart';
 import ExpenseForm from '@/components/ExpenseForm';
 import Modal from '@/components/Modal';
 import Button from '@/components/Button';
+import ExportModal from '@/components/ExportModal';
 
 export default function Home() {
   const { expenses, addExpense, updateExpense, deleteExpense, isLoading } = useExpenses();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'expenses'>('dashboard');
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   const handleAddExpense = () => {
     setEditingExpense(null);
@@ -47,7 +49,11 @@ export default function Home() {
       alert('No expenses to export');
       return;
     }
-    exportToCSV(expenses);
+    setIsExportModalOpen(true);
+  };
+
+  const handleExport = (filteredExpenses: Expense[]) => {
+    exportToCSV(filteredExpenses);
   };
 
   if (isLoading) {
@@ -150,6 +156,14 @@ export default function Home() {
           initialData={editingExpense || undefined}
         />
       </Modal>
+
+      {/* Export Modal */}
+      <ExportModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+        expenses={expenses}
+        onExport={handleExport}
+      />
 
       {/* Footer */}
       <footer className="bg-white border-t border-gray-200 mt-16">
