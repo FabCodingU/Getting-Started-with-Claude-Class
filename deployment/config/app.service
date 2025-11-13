@@ -1,0 +1,33 @@
+[Unit]
+Description=Flask Application - Territory Manager
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=notify
+User=appuser
+Group=appuser
+WorkingDirectory=/home/appuser/app
+Environment="PATH=/home/appuser/app/venv/bin"
+ExecStart=/home/appuser/app/venv/bin/gunicorn -c /home/appuser/app/gunicorn_config.py app:app
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=always
+RestartSec=10
+
+# Security settings
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/appuser/app/uploads /home/appuser/app/logs /home/appuser/backups
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=flask-app
+
+[Install]
+WantedBy=multi-user.target
